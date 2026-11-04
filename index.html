@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #clock {
+            width: 300px;
+            height: 300px;
+            border: 1px solid black;
+            border-radius: 50%;
+            position: relative;
+
+        }
+
+        #hour,
+        #minute,
+        #second {
+            position: absolute;
+            transform-origin: right center;
+            border-radius: 3px;
+        }
+
+        #hour {
+            width: 20%;
+            height: 8px;
+            background-color: black;
+            left: 30%;
+            top: calc(50% - 4px);
+        }
+
+        #minute {
+            width: 25%;
+            height: 6px;
+            background-color: gray;
+            left: 25%;
+            top: calc(50% - 3px);
+        }
+
+        #second {
+            width: 35%;
+            height: 4px;
+            background-color: red;
+            left: 15%;
+            top: calc(50% - 2px);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="clock">
+        <div id="hour"></div>
+        <div id="minute"></div>
+        <div id="second"></div>
+    </div>
+
+    <script>
+        const hour = document.getElementById('hour')
+        const minute = document.getElementById('minute')
+        const second = document.getElementById('second')
+
+        const clock = () => {
+            const now = new Date()
+            const h = now.getHours()
+            const m = now.getMinutes()
+            const s = now.getSeconds()
+            // 360 / 12 = 30
+            // 360 / 60 = 6
+            hour.style.transform = `rotate(${h * 30 + 90 +m * 0.5}deg)`
+            minute.style.transform = `rotate(${m * 6 + 90 }deg)`
+            second.style.transform = `rotate(${s * 6 + 90}deg)`            
+        }
+        setInterval(clock, 1000)
+        clock()
+    </script>
+</body>
+
+</html>
