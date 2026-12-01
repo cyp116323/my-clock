@@ -1,79 +1,679 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Western Clock</title>
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Rye&display=swap" rel="stylesheet">
+
     <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            background-color: #f7a94e;
+            background-image: url("western-bg.svg");
+            background-position: center bottom;
+            background-size: cover;
+            background-repeat: no-repeat;
+            image-rendering: pixelated;
+        }
+
         #clock {
             width: 300px;
             height: 300px;
-            border: 1px solid black;
+            background-color: #f4e4bc;
+            border: 14px solid #3d2314;
+            outline: 3px solid #8b5a2b;
             border-radius: 50%;
             position: relative;
-
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4), 0 10px 25px rgba(0, 0, 0, 0.5);
+            font-family: 'Rye', serif;
+            color: #3d2314;
+            z-index: 5;
         }
+
+        #clock.hue-flash {
+            animation: hue-flash 320ms ease-out;
+        }
+
+        @keyframes hue-flash {
+            0% {
+                filter: hue-rotate(0deg) brightness(1);
+            }
+
+            45% {
+                filter: hue-rotate(145deg) brightness(1.35);
+            }
+
+            100% {
+                filter: hue-rotate(0deg) brightness(1);
+            }
+        }
+
+
+        #clock::before {
+            content: "12";
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        #clock::after {
+            content: "6";
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+
+        .number-3 {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .number-9 {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 28px;
+            font-weight: bold;
+        }
+
 
         #hour,
         #minute,
         #second {
             position: absolute;
             transform-origin: right center;
-            border-radius: 3px;
+            border-radius: 4px;
+            box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.3);
         }
+
 
         #hour {
-            width: 20%;
+            width: 22%;
             height: 8px;
-            background-color: black;
-            left: 30%;
+            background-color: #3d2314;
+            left: 28%;
             top: calc(50% - 4px);
+            z-index: 2;
         }
+
 
         #minute {
-            width: 25%;
-            height: 6px;
-            background-color: gray;
-            left: 25%;
-            top: calc(50% - 3px);
+            width: 32%;
+            height: 5px;
+            background-color: #5c3a21;
+            left: 18%;
+            top: calc(50% - 2.5px);
+            z-index: 3;
         }
 
+
         #second {
-            width: 35%;
-            height: 4px;
-            background-color: red;
-            left: 15%;
-            top: calc(50% - 2px);
+            width: 38%;
+            height: 3px;
+            background-color: #ff2a2a;
+            left: 12%;
+            top: calc(50% - 1.5px);
+            z-index: 4;
+        }
+
+
+        /* 像素決鬥者 */
+        .duelist {
+            position: absolute;
+            top: 100px;
+            width: 80px;
+            height: 72px;
+            z-index: 1;
+            transform-origin: bottom center;
+            transition: transform 0.25s ease-in, opacity 0.6s ease;
+        }
+
+        /* 走動、轉身、淡出 */
+        .duelist.left {
+            translate: 50px 0;
+        }
+
+        .duelist.right {
+            translate: -50px 0;
+        }
+
+        .duelist.walk {
+            translate: 0 0;
+            transition: translate 8s linear, transform 0.25s ease-in, opacity 0.6s ease;
+        }
+
+        /* 秒針：45 秒起慢慢淡出，50 秒完全消失；開槍時再出現 */
+        #second.vanishing {
+            opacity: 0;
+            transition: opacity 5s linear;
+        }
+
+        /* 人偶：開槍後快速淡出 */
+        .duelist.quickfade {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        /* 到位後微蹲：上半身下壓，膝蓋外開 */
+        .duelist .cl {
+            display: none;
+        }
+
+        .duelist.crouch .cl {
+            display: inline;
+        }
+
+        .duelist.crouch .sl {
+            display: none;
+        }
+
+        .upper {
+            transition: transform 0.3s ease-out;
+        }
+
+        .duelist.crouch .upper {
+            transform: translateY(3px);
+        }
+
+        /* 開槍瞬間：蹲姿上半身向後一彈 */
+        .duelist.crouch.fire .upper {
+            transform: translate(-2px, 3px);
+        }
+
+        /* 走路：兩格腿部動作交替（不做上下跳動） */
+        .duelist .fb {
+            opacity: 0;
+        }
+
+        .duelist.step .fa {
+            animation: frameA 0.5s steps(1) infinite;
+        }
+
+        .duelist.step .fb {
+            animation: frameB 0.5s steps(1) infinite;
+        }
+
+        @keyframes frameA {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes frameB {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .duelist .back {
+            display: block;
+        }
+
+        .duelist .front {
+            display: none;
+        }
+
+        .duelist.turned .back {
+            display: none;
+        }
+
+        .duelist.turned .front {
+            display: block;
+        }
+
+        .duelist.left {
+            left: 46px;
+        }
+
+        .duelist.right {
+            right: 46px;
+        }
+
+        .duelist svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+
+        .duelist.right svg {
+            transform: scaleX(-1);
+        }
+
+        /* 持槍手臂：以肩膀 (8,7) 為支點，平常垂在腰際 */
+        .duelist .arm {
+            transform-box: view-box;
+            transform-origin: 8px 7px;
+            transition: transform 0.12s ease-out;
+        }
+
+        .duelist.draw .arm,
+        .duelist.fire .arm {
+            transform: rotate(-90deg);
+        }
+
+        .duelist .gun {
+            opacity: 0;
+        }
+
+        .duelist.draw .gun,
+        .duelist.fire .gun {
+            opacity: 1;
+        }
+
+        .duelist .flash {
+            opacity: 0;
+        }
+
+        .duelist.fire .flash {
+            opacity: 1;
+        }
+
+        /* 中槍：身體零件四散 */
+        .duelist .part {
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        @keyframes blast {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        .duelist.shatter .part {
+            animation: blast 0.6s ease-out forwards;
+        }
+
+        .duelist.shatter .p-head {
+            --dx: -5px;
+            --dy: -12px;
+            --rot: -200deg;
+        }
+
+        .duelist.shatter .p-torso {
+            --dx: -1px;
+            --dy: -6px;
+            --rot: 90deg;
+        }
+
+        .duelist.shatter .p-arm {
+            --dx: 6px;
+            --dy: -9px;
+            --rot: 260deg;
+        }
+
+        .duelist.shatter .p-legl {
+            --dx: -7px;
+            --dy: -2px;
+            --rot: -140deg;
+        }
+
+        .duelist.shatter .p-legr {
+            --dx: 4px;
+            --dy: -5px;
+            --rot: 160deg;
+        }
+
+        .center-nut {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle, #ffd700, #b8860b);
+            border: 2px solid #3d2314;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
         }
     </style>
 </head>
 
 <body>
     <div id="clock">
+
+        <span class="number-3">3</span>
+        <span class="number-9">9</span>
+
+
         <div id="hour"></div>
         <div id="minute"></div>
         <div id="second"></div>
+
+
+        <div class="center-nut"></div>
+
+        <div class="duelist left" id="duel-left">
+            <svg class="back" viewBox="0 0 20 18" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="upper">
+                    <!-- 帽子（背面） -->
+                    <rect x="3" y="0" width="6" height="2" fill="#3d2314" />
+                    <rect x="1" y="2" width="10" height="1" fill="#3d2314" />
+                    <rect x="3" y="3" width="6" height="1" fill="#b22222" />
+                    <!-- 後腦（頭髮）與脖子 -->
+                    <rect x="3" y="4" width="6" height="2" fill="#5c3a21" />
+                    <rect x="4" y="4" width="2" height="1" fill="#6e4a2c" />
+                    <rect x="4" y="6" width="4" height="1" fill="#e0a77a" />
+                    <rect x="3" y="6" width="1" height="1" fill="#b22222" />
+                    <rect x="8" y="6" width="1" height="1" fill="#b22222" />
+                    <!-- 上身（背面） -->
+                    <rect x="2" y="7" width="6" height="4" fill="#f4f1e8" />
+                    <rect x="3" y="8" width="4" height="3" fill="#7a4a2b" />
+                    <!-- 手臂與手 -->
+                    <rect x="1" y="7" width="1" height="4" fill="#f4f1e8" />
+                    <rect x="8" y="7" width="1" height="4" fill="#f4f1e8" />
+                    <rect x="1" y="11" width="1" height="1" fill="#e0a77a" />
+                    <rect x="8" y="11" width="1" height="1" fill="#e0a77a" />
+                    <!-- 腰帶 -->
+                    <rect x="2" y="11" width="6" height="1" fill="#3d2314" />
+                </g>
+                <!-- 站立時的腿（背面） -->
+                <g class="part p-legl sl fa">
+                    <rect x="3" y="12" width="2" height="4" fill="#2b3a67" />
+                    <rect x="2" y="16" width="3" height="2" fill="#3d2314" />
+                </g>
+                <g class="part p-legr sl fa">
+                    <rect x="6" y="12" width="2" height="4" fill="#2b3a67" />
+                    <rect x="6" y="16" width="3" height="2" fill="#3d2314" />
+                </g>
+                <!-- 走路另一格：左腳抬起 -->
+                <g class="sl fb">
+                    <rect x="3" y="12" width="2" height="3" fill="#2b3a67" />
+                    <rect x="2" y="15" width="3" height="2" fill="#3d2314" />
+                    <rect x="6" y="12" width="2" height="4" fill="#2b3a67" />
+                    <rect x="6" y="16" width="3" height="2" fill="#3d2314" />
+                </g>
+                <!-- 微蹲時的腿（背面） -->
+                <g class="part p-legl cl">
+                    <rect x="1" y="14" width="4" height="2" fill="#2b3a67" />
+                    <rect x="1" y="16" width="2" height="1" fill="#2b3a67" />
+                    <rect x="3" y="17" width="2" height="1" fill="#3d2314" />
+                </g>
+                <g class="part p-legr cl">
+                    <rect x="5" y="14" width="4" height="2" fill="#2b3a67" />
+                    <rect x="7" y="16" width="2" height="1" fill="#2b3a67" />
+                    <rect x="5" y="17" width="2" height="1" fill="#3d2314" />
+                </g>
+            </svg>
+            <svg class="front" viewBox="0 0 20 18" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="upper">
+                    <!-- 頭部（帽子、臉、領巾） -->
+                    <g class="part p-head">
+                        <rect x="3" y="0" width="6" height="2" fill="#3d2314" />
+                        <rect x="1" y="2" width="10" height="1" fill="#3d2314" />
+                        <rect x="3" y="3" width="6" height="1" fill="#b22222" />
+                        <rect x="3" y="4" width="6" height="2" fill="#e0a77a" />
+                        <rect x="7" y="4" width="1" height="1" fill="#222" />
+                        <rect x="3" y="6" width="6" height="1" fill="#b22222" />
+                    </g>
+                    <!-- 軀幹（上身、腰帶、槍套） -->
+                    <g class="part p-torso">
+                        <rect x="2" y="7" width="6" height="4" fill="#f4f1e8" />
+                        <rect x="3" y="8" width="4" height="3" fill="#7a4a2b" />
+                        <rect x="2" y="11" width="6" height="1" fill="#3d2314" />
+                        <rect x="8" y="11" width="1" height="2" fill="#5c3a21" />
+                    </g>
+                    <!-- 持槍手臂（支點在肩膀） -->
+                    <g class="part p-arm">
+                        <g class="arm">
+                            <rect x="8" y="7" width="2" height="4" fill="#f4f1e8" />
+                            <rect x="8" y="11" width="2" height="1" fill="#e0a77a" />
+                            <rect class="gun" x="8" y="12" width="2" height="3" fill="#222" />
+                        </g>
+                    </g>
+                </g>
+                <!-- 站立時的左腿 -->
+                <g class="part p-legl sl fa">
+                    <rect x="3" y="12" width="2" height="4" fill="#2b3a67" />
+                    <rect x="2" y="16" width="3" height="2" fill="#3d2314" />
+                </g>
+                <!-- 站立時的右腿 -->
+                <g class="part p-legr sl fa">
+                    <rect x="6" y="12" width="2" height="4" fill="#2b3a67" />
+                    <rect x="6" y="16" width="3" height="2" fill="#3d2314" />
+                </g>
+                <!-- 微蹲時的腿（膝蓋外開） -->
+                <g class="part p-legl cl">
+                    <rect x="1" y="14" width="4" height="2" fill="#2b3a67" />
+                    <rect x="1" y="16" width="2" height="1" fill="#2b3a67" />
+                    <rect x="3" y="17" width="2" height="1" fill="#3d2314" />
+                </g>
+                <g class="part p-legr cl">
+                    <rect x="5" y="14" width="4" height="2" fill="#2b3a67" />
+                    <rect x="7" y="16" width="2" height="1" fill="#2b3a67" />
+                    <rect x="5" y="17" width="2" height="1" fill="#3d2314" />
+                </g>
+                <!-- 槍口火花 -->
+                <g class="flash">
+                    <rect x="16" y="5" width="3" height="2" fill="#ffb000" />
+                    <rect x="17" y="4" width="2" height="4" fill="#ffd23f" />
+                </g>
+            </svg>
+        </div>
+
+        <div class="duelist right" id="duel-right">
+            <svg class="back" viewBox="0 0 20 18" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="upper">
+                    <!-- 帽子（背面） -->
+                    <rect x="3" y="0" width="6" height="2" fill="#3d2314" />
+                    <rect x="1" y="2" width="10" height="1" fill="#3d2314" />
+                    <rect x="3" y="3" width="6" height="1" fill="#b22222" />
+                    <!-- 後腦（頭髮）與脖子 -->
+                    <rect x="3" y="4" width="6" height="2" fill="#5c3a21" />
+                    <rect x="4" y="4" width="2" height="1" fill="#6e4a2c" />
+                    <rect x="4" y="6" width="4" height="1" fill="#e0a77a" />
+                    <rect x="3" y="6" width="1" height="1" fill="#b22222" />
+                    <rect x="8" y="6" width="1" height="1" fill="#b22222" />
+                    <!-- 上身（背面） -->
+                    <rect x="2" y="7" width="6" height="4" fill="#f4f1e8" />
+                    <rect x="3" y="8" width="4" height="3" fill="#7a4a2b" />
+                    <!-- 手臂與手 -->
+                    <rect x="1" y="7" width="1" height="4" fill="#f4f1e8" />
+                    <rect x="8" y="7" width="1" height="4" fill="#f4f1e8" />
+                    <rect x="1" y="11" width="1" height="1" fill="#e0a77a" />
+                    <rect x="8" y="11" width="1" height="1" fill="#e0a77a" />
+                    <!-- 腰帶 -->
+                    <rect x="2" y="11" width="6" height="1" fill="#3d2314" />
+                </g>
+                <!-- 站立時的腿（背面） -->
+                <g class="part p-legl sl fa">
+                    <rect x="3" y="12" width="2" height="4" fill="#2b3a67" />
+                    <rect x="2" y="16" width="3" height="2" fill="#3d2314" />
+                </g>
+                <g class="part p-legr sl fa">
+                    <rect x="6" y="12" width="2" height="4" fill="#2b3a67" />
+                    <rect x="6" y="16" width="3" height="2" fill="#3d2314" />
+                </g>
+                <!-- 走路另一格：左腳抬起 -->
+                <g class="sl fb">
+                    <rect x="3" y="12" width="2" height="3" fill="#2b3a67" />
+                    <rect x="2" y="15" width="3" height="2" fill="#3d2314" />
+                    <rect x="6" y="12" width="2" height="4" fill="#2b3a67" />
+                    <rect x="6" y="16" width="3" height="2" fill="#3d2314" />
+                </g>
+                <!-- 微蹲時的腿（背面） -->
+                <g class="part p-legl cl">
+                    <rect x="1" y="14" width="4" height="2" fill="#2b3a67" />
+                    <rect x="1" y="16" width="2" height="1" fill="#2b3a67" />
+                    <rect x="3" y="17" width="2" height="1" fill="#3d2314" />
+                </g>
+                <g class="part p-legr cl">
+                    <rect x="5" y="14" width="4" height="2" fill="#2b3a67" />
+                    <rect x="7" y="16" width="2" height="1" fill="#2b3a67" />
+                    <rect x="5" y="17" width="2" height="1" fill="#3d2314" />
+                </g>
+            </svg>
+            <svg class="front" viewBox="0 0 20 18" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="upper">
+                    <!-- 頭部（帽子、臉、領巾） -->
+                    <g class="part p-head">
+                        <rect x="3" y="0" width="6" height="2" fill="#3d2314" />
+                        <rect x="1" y="2" width="10" height="1" fill="#3d2314" />
+                        <rect x="3" y="3" width="6" height="1" fill="#b22222" />
+                        <rect x="3" y="4" width="6" height="2" fill="#e0a77a" />
+                        <rect x="7" y="4" width="1" height="1" fill="#222" />
+                        <rect x="3" y="6" width="6" height="1" fill="#b22222" />
+                    </g>
+                    <!-- 軀幹（上身、腰帶、槍套） -->
+                    <g class="part p-torso">
+                        <rect x="2" y="7" width="6" height="4" fill="#f4f1e8" />
+                        <rect x="3" y="8" width="4" height="3" fill="#7a4a2b" />
+                        <rect x="2" y="11" width="6" height="1" fill="#3d2314" />
+                        <rect x="8" y="11" width="1" height="2" fill="#5c3a21" />
+                    </g>
+                    <!-- 持槍手臂（支點在肩膀） -->
+                    <g class="part p-arm">
+                        <g class="arm">
+                            <rect x="8" y="7" width="2" height="4" fill="#f4f1e8" />
+                            <rect x="8" y="11" width="2" height="1" fill="#e0a77a" />
+                            <rect class="gun" x="8" y="12" width="2" height="3" fill="#222" />
+                        </g>
+                    </g>
+                </g>
+                <!-- 站立時的左腿 -->
+                <g class="part p-legl sl fa">
+                    <rect x="3" y="12" width="2" height="4" fill="#2b3a67" />
+                    <rect x="2" y="16" width="3" height="2" fill="#3d2314" />
+                </g>
+                <!-- 站立時的右腿 -->
+                <g class="part p-legr sl fa">
+                    <rect x="6" y="12" width="2" height="4" fill="#2b3a67" />
+                    <rect x="6" y="16" width="3" height="2" fill="#3d2314" />
+                </g>
+                <!-- 微蹲時的腿（膝蓋外開） -->
+                <g class="part p-legl cl">
+                    <rect x="1" y="14" width="4" height="2" fill="#2b3a67" />
+                    <rect x="1" y="16" width="2" height="1" fill="#2b3a67" />
+                    <rect x="3" y="17" width="2" height="1" fill="#3d2314" />
+                </g>
+                <g class="part p-legr cl">
+                    <rect x="5" y="14" width="4" height="2" fill="#2b3a67" />
+                    <rect x="7" y="16" width="2" height="1" fill="#2b3a67" />
+                    <rect x="5" y="17" width="2" height="1" fill="#3d2314" />
+                </g>
+                <!-- 槍口火花 -->
+                <g class="flash">
+                    <rect x="16" y="5" width="3" height="2" fill="#ffb000" />
+                    <rect x="17" y="4" width="2" height="4" fill="#ffd23f" />
+                </g>
+            </svg>
+        </div>
     </div>
 
     <script>
+        const clockSurface = document.getElementById('clock')
         const hour = document.getElementById('hour')
         const minute = document.getElementById('minute')
         const second = document.getElementById('second')
+        let previousSecond = null
+
+        const duelLeft = document.getElementById('duel-left')
+        const duelRight = document.getElementById('duel-right')
+        const duelists = [duelLeft, duelRight]
+        let pending = []
+        // 每場的起點（毫秒時間戳）；事件以絕對時間排程，避免計時器累積誤差
+        let base = 0
+        const later = (t, fn) => pending.push(setTimeout(fn, Math.max(0, base + t - Date.now())))
+
+        // 一場決鬥約 60 秒，與秒針同步：
+        // 以下時間為相對於每分鐘第 1 秒的毫秒數（時鐘的 N 秒 = N-1 秒）
+        // 1 秒：背對背站在中心，往左右走開（8 秒），到位後微蹲預備
+        // 45 秒：秒針開始淡出，50 秒完全消失
+        // 59.5 秒：轉身面對面；59.7 秒：拔槍
+        // 60 秒：開槍，秒針重新出現，隨機一方先開槍，另一方中槍四散
+        // 下一分鐘的 1 秒再從中心重來
+        const runMinute = (startAt) => {
+            base = startAt
+            pending.forEach(clearTimeout)
+            pending = []
+            duelists.forEach(d => d.classList.remove('walk', 'step', 'crouch', 'turned', 'draw', 'fire', 'shatter', 'quickfade'))
+
+            later(50, () => duelists.forEach(d => d.classList.add('walk', 'step')))
+            later(8000, () => duelists.forEach(d => d.classList.remove('step')))
+            later(8200, () => duelists.forEach(d => d.classList.add('crouch')))
+            later(44000, () => second.classList.add('vanishing'))
+            later(58500, () => duelists.forEach(d => d.classList.add('turned')))
+            later(58700, () => duelists.forEach(d => d.classList.add('draw')))
+            later(59000, () => {
+                second.classList.remove('vanishing')
+                const leftWins = Math.random() < 0.5
+                const winner = leftWins ? duelLeft : duelRight
+                const loser = leftWins ? duelRight : duelLeft
+                winner.classList.add('fire')
+                loser.classList.add('shatter')
+            })
+            later(59500, () => duelists.forEach(d => d.classList.add('quickfade')))
+            later(60000, scheduleStart)
+        }
+
+        // 對齊到每分鐘的第 1 秒開始（若已超過一點點，就立刻開始）
+        const scheduleStart = () => {
+            const now = Date.now()
+            let target = now - (now % 60000) + 1000
+            if (target < now - 500) target += 60000
+            setTimeout(() => runMinute(target), target - now)
+        }
+
+        // 網頁一開啟就先開始第一場：以「最近一次的第 1 秒」為起點，
+        // 直接跳到目前應有的位置，讓之後的開槍仍對齊整分鐘的 0 秒
+        const latestStart = () => {
+            const now = Date.now()
+            let prev = now - (now % 60000) + 1000
+            if (prev > now) prev -= 60000
+            return prev
+        }
+        runMinute(latestStart())
 
         const clock = () => {
             const now = new Date()
             const h = now.getHours()
             const m = now.getMinutes()
             const s = now.getSeconds()
-            // 360 / 12 = 30
-            // 360 / 60 = 6
-            hour.style.transform = `rotate(${h * 30 + 90 +m * 0.5}deg)`
-            minute.style.transform = `rotate(${m * 6 + 90 }deg)`
-            second.style.transform = `rotate(${s * 6 + 90}deg)`            
+
+            if (s === 0 && previousSecond !== 0) {
+                clockSurface.classList.remove('hue-flash')
+                void clockSurface.offsetWidth
+                clockSurface.classList.add('hue-flash')
+            }
+            previousSecond = s
+
+            hour.style.transform = `rotate(${h * 30 + 90 + m * 0.5}deg)`
+            minute.style.transform = `rotate(${m * 6 + 90}deg)`
+            second.style.transform = `rotate(${s * 6 + 90}deg)`
         }
-        setInterval(clock, 1000)
-        clock()
+
+        // 每秒在整秒（+5 毫秒）更新一次，讓秒針與開槍時間對齊
+        const tick = () => {
+            clock()
+            setTimeout(tick, 1000 - (Date.now() % 1000) + 5)
+        }
+        tick()
     </script>
 </body>
 

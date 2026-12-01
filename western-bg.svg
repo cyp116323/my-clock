@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" shape-rendering="crispEdges" preserveAspectRatio="xMidYMax slice">
+  <!-- 天空：由深紫到橘黃的像素色帶 -->
+  <rect width="160" height="12" fill="#1f1233"/>
+  <rect y="12" width="160" height="10" fill="#3a1d45"/>
+  <rect y="22" width="160" height="10" fill="#5e2550"/>
+  <rect y="32" width="160" height="10" fill="#87304f"/>
+  <rect y="42" width="160" height="10" fill="#b23f4c"/>
+  <rect y="52" width="160" height="8" fill="#d9553f"/>
+  <rect y="60" width="160" height="6" fill="#ee7b3c"/>
+  <rect y="66" width="160" height="8" fill="#f7a94e"/>
+
+  <!-- 星星 -->
+  <path fill="#fff1d0" d="M20 6h1v1h-1zM52 3h1v1h-1zM90 8h1v1h-1zM130 4h1v1h-1zM146 14h1v1h-1zM34 18h1v1h-1zM106 17h1v1h-1zM70 22h1v1h-1z"/>
+
+  <!-- 太陽（像素圓，半被遠方山丘遮住） -->
+  <path fill="#ffe38a" d="M118 49h1v1h-1zM114 50h9v1h-9zM112 51h13v1h-13zM111 52h15v1h-15zM111 53h15v1h-15zM110 54h17v1h-17zM110 55h17v1h-17zM109 56h19v1h-19zM109 57h19v1h-19zM109 58h19v1h-19zM109 59h19v1h-19zM109 60h19v1h-19zM110 61h17v1h-17zM110 62h17v1h-17zM111 63h15v1h-15zM111 64h15v1h-15zM112 65h13v1h-13zM114 66h9v1h-9zM118 67h1v1h-1z"/>
+
+  <!-- 遠方山丘 -->
+  <path fill="#7a2f4e" d="M0 72V64H8V58H18V60H26V66H36V70H44V68H54V62H66V60H74V64H84V68H96V66H104V62H116V64H126V68H138V64H148V58H156V60H160V72Z"/>
+
+  <!-- 近處的平頂岩柱 -->
+  <path fill="#9e4632" d="M0 78V72H14V68H30V72H40V76H52V74H60V70H72V68H86V72H98V76H110V74H122V70H134V66H148V70H160V78Z"/>
+  <path fill="#c0643e" d="M14 68h16v1h-16zM134 66h14v1h-14zM72 68h14v1h-14zM0 72h14v1h-14z"/>
+
+  <!-- 地面 -->
+  <rect y="74" width="160" height="26" fill="#c8733a"/>
+  <rect y="74" width="160" height="1" fill="#e9a45e"/>
+  <rect y="84" width="160" height="16" fill="#9a4f2b"/>
+
+  <!-- 小石頭 -->
+  <path fill="#6e3a20" d="M70 79h2v1h-2zM96 92h2v1h-2zM28 97h2v1h-2z"/>
+
+  <!-- 風滾草 -->
+  <path fill="#8a5a2b" d="M124 78h3v1h-3zM123 79h5v1h-5zM122 80h7v1h-7zM122 81h7v1h-7zM122 82h7v1h-7zM123 83h5v1h-5zM124 84h3v1h-3z"/>
+  <path fill="#5b3a1c" d="M123 81h1v1h-1zM127 83h1v1h-1zM125 80h1v1h-1z"/>
+
+  <!-- 左側仙人掌（與右側同一個造型，左右鏡像，輪廓與白色針刺一致） -->
+  <path fill="#315b45" d="M12 75h2v1h-2zM12 76h4v1h-4zM12 77h4v1h-4zM12 78h4v1h-4zM12 79h4v1h-4zM12 80h4v1h-4zM12 81h4v1h-4zM12 82h4v1h-4zM12 83h2v1h-2zM9 84h5v1h-5zM9 85h5v1h-5zM12 86h2v1h-2zM12 87h2v1h-2zM12 88h2v1h-2zM12 89h2v1h-2zM12 90h2v1h-2zM12 91h2v1h-2zM12 92h2v1h-2zM12 93h2v1h-2z"/>
+  <path fill="#557b5b" d="M12 74h1v1h-1zM11 75h1v1h-1zM11 76h1v1h-1zM11 77h1v1h-1zM8 78h1v1h-1zM11 78h1v1h-1zM8 79h1v1h-1zM11 79h1v1h-1zM8 80h1v1h-1zM11 80h1v1h-1zM8 81h1v1h-1zM11 81h1v1h-1zM8 82h1v1h-1zM11 82h1v1h-1zM8 83h1v1h-1zM11 83h1v1h-1zM8 84h1v1h-1zM8 85h1v1h-1zM11 86h1v1h-1zM11 87h1v1h-1zM11 88h1v1h-1zM11 89h1v1h-1zM11 90h1v1h-1zM11 91h1v1h-1zM11 92h1v1h-1zM11 93h1v1h-1z"/>
+  <path fill="#264a38" d="M13 74h1v1h-1zM14 75h1v1h-1zM16 76h1v1h-1zM16 77h1v1h-1zM9 78h1v1h-1zM16 78h1v1h-1zM9 79h1v1h-1zM16 79h1v1h-1zM9 80h1v1h-1zM16 80h1v1h-1zM9 81h1v1h-1zM16 81h1v1h-1zM9 82h1v1h-1zM16 82h1v1h-1zM9 83h1v1h-1zM14 83h1v1h-1zM14 84h1v1h-1zM14 85h1v1h-1zM14 86h1v1h-1zM14 87h1v1h-1zM14 88h1v1h-1zM14 89h1v1h-1zM14 90h1v1h-1zM14 91h1v1h-1zM14 92h1v1h-1zM14 93h1v1h-1z"/>
+  <path fill="#203e31" d="M12 73h2v1h-2zM11 74h1v1h-1zM14 74h1v1h-1zM10 75h1v1h-1zM15 75h2v1h-2zM10 76h1v1h-1zM17 76h1v1h-1zM8 77h3v1h-3zM17 77h1v1h-1zM7 78h1v1h-1zM10 78h1v1h-1zM17 78h1v1h-1zM7 79h1v1h-1zM10 79h1v1h-1zM17 79h1v1h-1zM7 80h1v1h-1zM10 80h1v1h-1zM17 80h1v1h-1zM7 81h1v1h-1zM10 81h1v1h-1zM17 81h1v1h-1zM7 82h1v1h-1zM10 82h1v1h-1zM17 82h1v1h-1zM7 83h1v1h-1zM10 83h1v1h-1zM15 83h2v1h-2zM7 84h1v1h-1zM15 84h1v1h-1zM7 85h1v1h-1zM15 85h1v1h-1zM8 86h3v1h-3zM15 86h1v1h-1zM10 87h1v1h-1zM15 87h1v1h-1zM10 88h1v1h-1zM15 88h1v1h-1zM10 89h1v1h-1zM15 89h1v1h-1zM10 90h1v1h-1zM15 90h1v1h-1zM10 91h1v1h-1zM15 91h1v1h-1zM10 92h1v1h-1zM15 92h1v1h-1zM10 93h1v1h-1zM15 93h1v1h-1zM11 94h4v1h-4z"/>
+  <path fill="#f4f1e8" d="M12 72h1v1h-1zM17 75h1v1h-1zM7 76h1v1h-1zM18 77h1v1h-1zM6 81h1v1h-1zM9 87h1v1h-1zM16 87h1v1h-1zM9 94h1v1h-1zM16 94h1v1h-1zM13 95h1v1h-1z"/>
+  <!-- 右側仙人掌 -->
+  <path fill="#315b45" d="M146 75h2v1h-2zM144 76h4v1h-4zM144 77h4v1h-4zM144 78h4v1h-4zM144 79h4v1h-4zM144 80h4v1h-4zM144 81h4v1h-4zM144 82h4v1h-4zM146 83h2v1h-2zM146 84h5v1h-5zM146 85h5v1h-5zM146 86h2v1h-2zM146 87h2v1h-2zM146 88h2v1h-2zM146 89h2v1h-2zM146 90h2v1h-2zM146 91h2v1h-2zM146 92h2v1h-2zM146 93h2v1h-2z"/>
+  <path fill="#557b5b" d="M146 74h1v1h-1zM145 75h1v1h-1zM143 76h1v1h-1zM143 77h1v1h-1zM143 78h1v1h-1zM150 78h1v1h-1zM143 79h1v1h-1zM150 79h1v1h-1zM143 80h1v1h-1zM150 80h1v1h-1zM143 81h1v1h-1zM150 81h1v1h-1zM143 82h1v1h-1zM150 82h1v1h-1zM145 83h1v1h-1zM150 83h1v1h-1zM145 84h1v1h-1zM145 85h1v1h-1zM145 86h1v1h-1zM145 87h1v1h-1zM145 88h1v1h-1zM145 89h1v1h-1zM145 90h1v1h-1zM145 91h1v1h-1zM145 92h1v1h-1zM145 93h1v1h-1z"/>
+  <path fill="#264a38" d="M147 74h1v1h-1zM148 75h1v1h-1zM148 76h1v1h-1zM148 77h1v1h-1zM148 78h1v1h-1zM151 78h1v1h-1zM148 79h1v1h-1zM151 79h1v1h-1zM148 80h1v1h-1zM151 80h1v1h-1zM148 81h1v1h-1zM151 81h1v1h-1zM148 82h1v1h-1zM151 82h1v1h-1zM148 83h1v1h-1zM151 83h1v1h-1zM151 84h1v1h-1zM151 85h1v1h-1zM148 86h1v1h-1zM148 87h1v1h-1zM148 88h1v1h-1zM148 89h1v1h-1zM148 90h1v1h-1zM148 91h1v1h-1zM148 92h1v1h-1zM148 93h1v1h-1z"/>
+  <path fill="#203e31" d="M146 73h2v1h-2zM145 74h1v1h-1zM148 74h1v1h-1zM143 75h2v1h-2zM149 75h1v1h-1zM142 76h1v1h-1zM149 76h1v1h-1zM142 77h1v1h-1zM149 77h3v1h-3zM142 78h1v1h-1zM149 78h1v1h-1zM152 78h1v1h-1zM142 79h1v1h-1zM149 79h1v1h-1zM152 79h1v1h-1zM142 80h1v1h-1zM149 80h1v1h-1zM152 80h1v1h-1zM142 81h1v1h-1zM149 81h1v1h-1zM152 81h1v1h-1zM142 82h1v1h-1zM149 82h1v1h-1zM152 82h1v1h-1zM143 83h2v1h-2zM149 83h1v1h-1zM152 83h1v1h-1zM144 84h1v1h-1zM152 84h1v1h-1zM144 85h1v1h-1zM152 85h1v1h-1zM144 86h1v1h-1zM149 86h3v1h-3zM144 87h1v1h-1zM149 87h1v1h-1zM144 88h1v1h-1zM149 88h1v1h-1zM144 89h1v1h-1zM149 89h1v1h-1zM144 90h1v1h-1zM149 90h1v1h-1zM144 91h1v1h-1zM149 91h1v1h-1zM144 92h1v1h-1zM149 92h1v1h-1zM144 93h1v1h-1zM149 93h1v1h-1zM145 94h4v1h-4z"/>
+  <path fill="#f4f1e8" d="M147 72h1v1h-1zM144 73h1v1h-1zM153 77h1v1h-1zM141 81h1v1h-1zM142 83h1v1h-1zM153 84h1v1h-1zM143 85h1v1h-1zM151 87h1v1h-1zM143 92h1v1h-1zM150 92h1v1h-1zM144 94h1v1h-1zM148 95h1v1h-1z"/>
+  <!-- 牛頭骨（西部常見的裝飾） -->
+  <path fill="#efe6cf" d="M31 79h2v1h-2zM63 79h2v1h-2zM31 80h3v1h-3zM62 80h3v1h-3zM32 81h4v1h-4zM60 81h4v1h-4zM33 82h5v1h-5zM58 82h5v1h-5zM36 83h24v1h-24zM36 84h24v1h-24zM34 85h3v1h-3zM44 85h8v1h-8zM59 85h3v1h-3zM34 86h3v1h-3zM44 86h8v1h-8zM59 86h3v1h-3zM34 87h3v1h-3zM44 87h8v1h-8zM59 87h3v1h-3zM35 88h2v1h-2zM44 88h8v1h-8zM59 88h2v1h-2zM35 89h4v1h-4zM44 89h8v1h-8zM57 89h4v1h-4zM35 90h26v1h-26zM35 91h10v1h-10zM51 91h10v1h-10zM35 92h10v1h-10zM51 92h10v1h-10zM35 93h26v1h-26zM35 94h1v1h-1zM37 94h1v1h-1zM39 94h1v1h-1zM41 94h1v1h-1zM43 94h1v1h-1zM45 94h1v1h-1zM47 94h2v1h-2zM50 94h1v1h-1zM52 94h1v1h-1zM54 94h1v1h-1zM56 94h1v1h-1zM58 94h1v1h-1zM60 94h1v1h-1zM37 95h2v1h-2zM40 95h2v1h-2zM43 95h2v1h-2zM46 95h4v1h-4zM51 95h2v1h-2zM54 95h2v1h-2zM57 95h2v1h-2z"/>
+  <path fill="#fbf6e6" d="M33 83h3v1h-3zM60 83h3v1h-3zM34 84h2v1h-2zM60 84h2v1h-2z"/>
+  <path fill="#3d2314" d="M37 85h7v1h-7zM52 85h7v1h-7zM37 86h7v1h-7zM52 86h7v1h-7zM37 87h7v1h-7zM52 87h7v1h-7zM37 88h7v1h-7zM52 88h7v1h-7zM39 89h5v1h-5zM52 89h5v1h-5zM45 91h6v1h-6zM45 92h6v1h-6zM36 94h1v1h-1zM38 94h1v1h-1zM40 94h1v1h-1zM42 94h1v1h-1zM44 94h1v1h-1zM46 94h1v1h-1zM49 94h1v1h-1zM51 94h1v1h-1zM53 94h1v1h-1zM55 94h1v1h-1zM57 94h1v1h-1zM59 94h1v1h-1zM39 95h1v1h-1zM42 95h1v1h-1zM45 95h1v1h-1zM50 95h1v1h-1zM53 95h1v1h-1zM56 95h1v1h-1z"/>
+  <path fill="#d6c8a4" d="M39 96h18v1h-18zM41 97h14v1h-14z"/>
+</svg>
